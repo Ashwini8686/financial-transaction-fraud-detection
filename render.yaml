@@ -2,20 +2,16 @@
   - type: web
     name: fraudguard-api
     runtime: python
-    buildCommand: pip install -r requirements.txt
+    buildCommand: |
+      pip install -r requirements.txt
+      python -c "from huggingface_hub import hf_hub_download; hf_hub_download(repo_id='Ashwini86/fraudguard-model', filename='fraud_detection_pipeline.joblib', local_dir='Models')"
     startCommand: uvicorn API.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     plan: free
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
-      - key: FRONTEND_ORIGIN
-        sync: false
       - key: MODEL_PATH
-        value: /opt/render/project/src/Data/fraud_detection_pipeline.joblib
+        value: Models/fraud_detection_pipeline.joblib
       - key: DATABASE_PATH
-        value: /opt/render/project/src/Data/fraudguard.db
-    disk:
-      name: fraudguard-data
-      mountPath: /opt/render/project/src/Data
-      sizeGB: 1
+        value: /tmp/fraudguard.db
