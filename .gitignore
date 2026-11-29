@@ -16,3 +16,30 @@ __pycache__/
 .env
 # Trained model artifacts
 *.joblib
+# FraudGuard local database
+Data/fraudguard.db
+
+# Include the small trained model artifact
+!Models/fraud_detection_pipeline.joblib
+
+# Local SQLite database
+Data/fraudguard.db
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Include the small trained model artifact
+!Models/fraud_detection_pipeline.joblib
+
+# Local SQLite database
+Data/fraudguard.db
+
+# Local backups and test files
+backups/
+fraudguard_diagnostics/
+fraudguard_diagnostics.zip
+empty_test.csv
+fraudguard_batch_test.csv
+invalid_data.csv
+missing_columns.csv
