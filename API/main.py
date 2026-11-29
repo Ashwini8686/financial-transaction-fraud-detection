@@ -1,4 +1,4 @@
-from pathlib import Path
+﻿from pathlib import Path
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 import csv
@@ -13,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, ValidationError
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-MODEL_PATH = BASE_DIR / "Models" / "fraud_detection_pipeline.joblib"
+MODEL_PATH = Path(os.getenv("MODEL_PATH", str(BASE_DIR / "Models" / "fraud_detection_pipeline.joblib")))
 DATABASE_PATH = Path(os.getenv("DATABASE_PATH", str(BASE_DIR / "Data" / "fraudguard.db")))
 
 if not MODEL_PATH.exists():
@@ -241,3 +241,4 @@ def clear_transactions():
     with get_connection() as connection:
         count = connection.execute("DELETE FROM transactions").rowcount
     return {"message": "Transaction history cleared", "deleted_count": count}
+
