@@ -1,0 +1,234 @@
+﻿@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --canvas: #101923;
+  --surface: #17242E;
+  --recessed: #121C27;
+  --hover: #1D2C38;
+  --border: #253545;
+  --border-active: #3B5268;
+  --text-primary: #E6EDF3;
+  --text-secondary: #9FB0C0;
+  --text-muted: #6B7F93;
+  --safe: #7CE0B8;
+  --safe-bg: rgba(124,224,184,.12);
+  --safe-border: rgba(124,224,184,.28);
+  --review: #B8B5FF;
+  --review-bg: rgba(184,181,255,.12);
+  --review-border: rgba(184,181,255,.28);
+  --high: #F28B82;
+  --high-bg: rgba(242,139,130,.12);
+  --high-border: rgba(242,139,130,.28);
+  --primary: #8AB4F8;
+  --primary-hover: #A3C5FA;
+  --primary-text: #0D151E;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--canvas);
+  color: var(--text-primary);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; }
+
+section.rounded-2xl {
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+
+header {
+  border-color: var(--border) !important;
+  background: rgba(16,25,35,.96) !important;
+  backdrop-filter: blur(16px);
+}
+
+.console-input,
+input:not([type="checkbox"]):not([type="range"]):not([type="file"]),
+select, textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--recessed);
+  color: var(--text-primary);
+  outline: none;
+  padding: 10px 12px;
+  font-size: 13px;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.console-input:hover, select:hover, textarea:hover {
+  border-color: var(--border-active);
+}
+
+.console-input:focus, select:focus, textarea:focus,
+input:not([type="checkbox"]):not([type="range"]):not([type="file"]):focus {
+  border-color: var(--border-active);
+  box-shadow: 0 0 0 2px rgba(59,82,104,.2);
+}
+
+input[type="checkbox"] { accent-color: var(--primary); }
+input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+
+.risk-safe {
+  color: var(--safe) !important;
+  background: var(--safe-bg) !important;
+  border: 1px solid var(--safe-border);
+}
+.risk-review {
+  color: var(--review) !important;
+  background: var(--review-bg) !important;
+  border: 1px solid var(--review-border);
+}
+.risk-high {
+  color: var(--high) !important;
+  background: var(--high-bg) !important;
+  border: 1px solid var(--high-border);
+}
+
+table { border-collapse: collapse; }
+thead { color: var(--text-muted); }
+th { font-weight: 500; white-space: nowrap; }
+td { color: var(--text-secondary); }
+tbody tr { border-color: var(--border) !important; }
+tbody tr:hover { background: var(--hover) !important; }
+
+:focus-visible {
+  outline: 2px solid var(--border-active);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--recessed);
+}
+
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: var(--recessed); }
+*::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+
+@media (max-width: 640px) {
+  body { font-size: 13px; }
+}
+/* FraudGuard theme system */
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #F8F0E8;
+  --surface: #FFF9F3;
+  --recessed: #F1E5D9;
+  --hover: #EBDDCF;
+  --border: #E5D5C5;
+  --border-active: #B99F89;
+  --text-primary: #29343B;
+  --text-secondary: #58666A;
+  --text-muted: #78827F;
+  --safe: #247B5B;
+  --safe-bg: rgba(36,123,91,.10);
+  --safe-border: rgba(36,123,91,.25);
+  --review: #7563A8;
+  --review-bg: rgba(117,99,168,.10);
+  --review-border: rgba(117,99,168,.25);
+  --high: #B64D43;
+  --high-bg: rgba(182,77,67,.10);
+  --high-border: rgba(182,77,67,.25);
+  --primary: #247B5B;
+  --primary-hover: #1D684C;
+  --primary-text: #FFF9F3;
+  background: var(--canvas);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] header {
+  background: rgba(248,240,232,.96) !important;
+  border-color: var(--border) !important;
+}
+
+[data-theme="light"] .bg-\[\#101923\],
+[data-theme="light"] .bg-\[\#17242e\],
+[data-theme="light"] .bg-\[\#17242E\] {
+  background-color: var(--surface) !important;
+}
+
+[data-theme="light"] .bg-\[\#121C27\],
+[data-theme="light"] .bg-\[\#121c27\] {
+  background-color: var(--recessed) !important;
+}
+
+[data-theme="light"] .bg-\[\#1D2C38\],
+[data-theme="light"] .bg-\[\#24343b\],
+[data-theme="light"] .bg-\[\#24343d\] {
+  background-color: var(--hover) !important;
+}
+
+[data-theme="light"] [class*="border-white"],
+[data-theme="light"] [class*="border-[#"] {
+  border-color: var(--border) !important;
+}
+
+[data-theme="light"] .text-\[\#E6EDF3\],
+[data-theme="light"] .text-\[\#d4dfd9\],
+[data-theme="light"] .text-\[\#dce8df\],
+[data-theme="light"] .text-\[\#c8d5ce\],
+[data-theme="light"] .text-\[\#d3ded8\] {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] [class*="text-[#8"],
+[data-theme="light"] [class*="text-[#9"],
+[data-theme="light"] [class*="text-[#a"],
+[data-theme="light"] [class*="text-[#b"] {
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .text-\[\#7CE0B8\] {
+  color: var(--safe) !important;
+}
+
+[data-theme="light"] .bg-\[\#7CE0B8\] {
+  background-color: var(--safe) !important;
+}
+
+[data-theme="light"] .text-\[\#17241f\] {
+  color: #FFF9F3 !important;
+}
+
+[data-theme="light"] .bg-\[\#253545\] {
+  background-color: #E5D5C5 !important;
+}
+
+[data-theme="light"] .risk-safe,
+[data-theme="light"] .risk-review,
+[data-theme="light"] .risk-high {
+  border-color: currentColor !important;
+}
+
+[data-theme="light"] table td {
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] pre,
+[data-theme="light"] code {
+  border-color: var(--border);
+}
+
+[data-theme="light"] input,
+[data-theme="light"] select,
+[data-theme="light"] textarea {
+  color-scheme: light;
+}
+
+[data-theme="light"] .shadow-\[0_12px_35px_rgba\(0\,0\,0\,\.12\)\] {
+  box-shadow: 0 10px 28px rgba(69,55,35,.06) !important;
+}
+
