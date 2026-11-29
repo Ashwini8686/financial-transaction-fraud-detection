@@ -43,3 +43,6 @@ empty_test.csv
 fraudguard_batch_test.csv
 invalid_data.csv
 missing_columns.csv
+
+# Large trained model artifact
+Models/*.joblib
