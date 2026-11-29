@@ -11,6 +11,10 @@
         value: 3.11.9
       - key: FRONTEND_ORIGIN
         sync: false
+      - key: MODEL_PATH
+        value: /opt/render/project/src/Data/fraud_detection_pipeline.joblib
+      - key: DATABASE_PATH
+        value: /opt/render/project/src/Data/fraudguard.db
     disk:
       name: fraudguard-data
       mountPath: /opt/render/project/src/Data
