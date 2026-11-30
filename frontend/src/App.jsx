@@ -378,7 +378,7 @@ function InputGuide({onBack}) {
     </section>
 
     <section className="rounded-2xl border border-white/[.075] bg-[#17242e] p-4 sm:p-6">
-      <h2 className="text-base font-semibold text-[#E6EDF3]">Batch CSV audit â€” required column names</h2>
+      <h2 className="text-base font-semibold text-[#E6EDF3]">Batch CSV audit —  required column names</h2>
       <p className="mt-1 text-xs leading-5 text-[#91a1a5]">Your CSV must contain these exact nine column headers. Each row represents one transaction.</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {["age","gender","merchant","category","step","amount","previous_transaction_count","previous_average_amount","has_previous_history"].map(x=><code key={x} className="rounded-md border border-white/[.07] bg-[#101923] px-2.5 py-2 text-[10px] text-[#b9d9c7]">{x}</code>)}
