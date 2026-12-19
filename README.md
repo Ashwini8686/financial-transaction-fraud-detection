@@ -1,63 +1,54 @@
 ﻿# FraudGuard – Financial Transaction Fraud Detection
 
-FraudGuard is a machine learning project I built to detect potentially fraudulent financial transactions.
+FraudGuard is a machine learning project I built to detect potentially fraudulent financial transactions. It uses a Random Forest model trained on BankSim data and provides a web interface for checking individual transactions and analysing CSV files.
 
-I trained a Random Forest classifier using the BankSim dataset and built a web application around it. Users can check individual transactions or upload a CSV file to analyse multiple transactions.
-
-### Links
-- **Live App:** https://financial-transaction-fraud-detecti-three.vercel.app
-- **API:** https://fraudguard-api-8dqm.onrender.com
-- **API Docs:** https://fraudguard-api-8dqm.onrender.com/docs
-- **GitHub:** https://github.com/Ashwini8686/financial-transaction-fraud-detection
-- **Model:** https://huggingface.co/Ashwini86/fraudguard-model
+**Live Demo:** [FraudGuard](https://financial-transaction-fraud-detecti-three.vercel.app)  
+**API Docs:** [FastAPI](https://fraudguard-api-8dqm.onrender.com/docs)  
+**GitHub:** [Source Code](https://github.com/Ashwini8686/financial-transaction-fraud-detection)  
+**Model:** [Hugging Face](https://huggingface.co/Ashwini86/fraudguard-model)
 
 ## Features
 
-- Predicts potential fraud in individual transactions.
+- Predicts fraud risk for individual transactions.
 - Displays the predicted fraud probability.
 - Supports batch analysis through CSV uploads.
 - Stores prediction history using SQLite.
 - Provides dashboard statistics and prediction history management.
-- Includes a health-check endpoint for the API.
+- Exposes prediction and history operations through a REST API.
 
 ## Tech Stack
 
-| Component | Technologies |
+| Component | Technology |
 |---|---|
 | Language | Python, JavaScript |
-| Data Processing | Pandas, NumPy |
+| Data processing | Pandas, NumPy |
 | Machine Learning | Scikit-learn, Random Forest |
 | Backend | FastAPI, Uvicorn |
 | Frontend | React, Vite, Tailwind CSS |
 | Database | SQLite |
+| Model hosting | Hugging Face |
 | Deployment | Render, Vercel |
-| Model Hosting | Hugging Face |
 
 ## Dataset
 
-I used the **BankSim synthetic transaction dataset**.
+I used the **BankSim synthetic transaction dataset** for training and evaluation.
 
 | Details | Count |
 |---|---:|
 | Total transactions | 594,643 |
-| Fraudulent transactions | 7,200 |
 | Legitimate transactions | 587,443 |
-| Fraud percentage | ~1.21% |
+| Fraudulent transactions | 7,200 |
+| Fraud percentage | 1.21% |
 
-One challenge was the imbalance between legitimate and fraudulent transactions. I accounted for this during model training using balanced class weights.
+Since fraudulent transactions represent a small portion of the dataset, class imbalance was an important part of the model development process.
 
-## Model & Evaluation
+## Model and Evaluation
 
-I used a Random Forest classifier with the following configuration:
+I trained a Random Forest classifier with 200 estimators and balanced class weights. The preprocessing pipeline uses `StandardScaler` for numerical features and `OneHotEncoder` for categorical features.
 
-- Number of trees: 200
-- Class weighting: `balanced`
-- Random state: 42
-- Decision threshold: 0.41
+I used a chronological train-validation-test split to evaluate the model on later transactions rather than relying on a random split.
 
-The preprocessing pipeline uses `StandardScaler` for numerical features and `OneHotEncoder` for categorical features.
-
-I split the data chronologically into training, validation, and test sets to evaluate the model on later transactions.
+The classification threshold was selected using validation data. I chose **0.41** to target at least 80% recall while maintaining high precision.
 
 ### Test Set Results
 
@@ -69,8 +60,6 @@ I split the data chronologically into training, validation, and test sets to eva
 | F1-score | ~0.85 |
 | Accuracy | ~99.70% |
 
-The threshold was selected using validation data, targeting at least 80% recall while maintaining high precision.
-
 **Confusion Matrix**
 
 | | Predicted Legitimate | Predicted Fraud |
@@ -78,18 +67,18 @@ The threshold was selected using validation data, targeting at least 80% recall 
 | Actual Legitimate | 98,970 | 67 |
 | Actual Fraud | 237 | 843 |
 
-Since the dataset is imbalanced, I focused more on precision, recall, F1-score, and Average Precision than accuracy alone.
+I focused on Average Precision, precision, and recall because accuracy alone can be misleading with an imbalanced dataset.
 
-These results are from synthetic data and should not be treated as guaranteed real-world banking performance.
+These results are from a synthetic dataset and do not guarantee similar performance on real banking transactions.
 
 ## How It Works
 
 1. The user enters transaction details or uploads a CSV file.
 2. The React frontend sends the data to the FastAPI backend.
-3. The saved preprocessing and Random Forest pipeline processes the input.
+3. The backend processes the input using the saved ML pipeline.
 4. The model returns a fraud probability.
-5. The application applies the decision threshold and displays the prediction.
-6. Prediction records are stored in SQLite.
+5. The configured threshold is used to generate the prediction.
+6. The result is displayed and stored in SQLite.
 
 ## Project Structure
 
@@ -105,7 +94,6 @@ financial-transaction-fraud-detection/
 │   └── package.json
 ├── requirements.txt
 ├── render.yaml
-├── .gitignore
 └── README.md
 ```
 
@@ -120,7 +108,7 @@ git clone https://github.com/Ashwini8686/financial-transaction-fraud-detection.g
 cd financial-transaction-fraud-detection
 ```
 
-**2. Set up the backend**
+**2. Set up the Python environment**
 
 ```powershell
 python -m venv .venv
@@ -141,14 +129,14 @@ python -c "from huggingface_hub import hf_hub_download; hf_hub_download(repo_id=
 uvicorn API.main:app --reload
 ```
 
-**5. Start the frontend**
+**5. Set up and start the frontend**
 
 ```powershell
 cd frontend
 npm install
 ```
 
-Create a `.env` file:
+Create a `.env` file inside `frontend`:
 
 ```env
 VITE_API_URL=http://127.0.0.1:8000
@@ -156,35 +144,26 @@ VITE_API_URL=http://127.0.0.1:8000
 
 Then run:
 
-```bash
+```powershell
 npm run dev
 ```
 
-## API Endpoints
+## Deployment
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/health` | Health check |
-| POST | `/predict` | Transaction prediction |
-| GET | `/transactions` | Prediction history |
-| GET | `/dashboard/stats` | Dashboard statistics |
-| DELETE | `/transactions/{id}` | Delete a prediction |
-| DELETE | `/transactions` | Clear history |
+- Frontend deployed on Vercel.
+- Backend deployed on Render.
+- Model hosted on Hugging Face.
+- SQLite used for prediction history.
+
+**Note:** The current Render deployment uses ephemeral storage for SQLite. Prediction history may be lost when the service restarts or redeploys.
 
 ## Limitations
 
-- BankSim contains synthetic rather than real banking transactions.
-- A predicted fraud probability is a risk estimate, not confirmation of fraud.
-- The current Render deployment uses ephemeral SQLite storage, so history may be lost after a restart.
+- BankSim is synthetic data, not real banking data.
+- Predictions indicate risk, not confirmed fraud.
+- Performance on synthetic data may differ from real-world performance.
+- Persistent database storage is not configured in the current deployment.
 
-## Future Work
+## License
 
-- Test additional classification models.
-- Improve prediction explainability.
-- Add persistent database storage.
-- Monitor model performance and data drift.
-
----
-
-**Ashwini**  
-Built as a project to explore machine learning and full-stack application development.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
