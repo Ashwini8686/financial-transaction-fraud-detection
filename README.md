@@ -164,6 +164,3 @@ npm run dev
 - Performance on synthetic data may differ from real-world performance.
 - Persistent database storage is not configured in the current deployment.
 
-## License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
